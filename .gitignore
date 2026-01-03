@@ -3,3 +3,4 @@ node_modules/
 prisma/.env
 build/
 .react-router/
+.pnpm-store
