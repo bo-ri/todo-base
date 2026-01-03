@@ -1,0 +1,41 @@
+{
+  "name": "todo-sample",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "react-router-serve build/server/index.js",
+    "lint": "eslint ./app --ext .ts,.tsx",
+    "prisma:generate": "prisma generate",
+    "seed": "prisma db seed",
+    "db:wait": "node scripts/wait-for-port.mjs db 3306 60000",
+    "db:migrate": "node scripts/db-migrate.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "5.16.1",
+    "@react-router/node": "^7.9.4",
+    "@react-router/serve": "^7.9.4",
+    "isbot": "^5.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "^7.9.4"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.2",
+    "@types/react": "18.3.3",
+    "@types/react-dom": "18.3.0",
+    "@typescript-eslint/eslint-plugin": "7.10.0",
+    "@typescript-eslint/parser": "7.10.0",
+    "@react-router/dev": "^7.9.4",
+    "eslint": "8.57.0",
+    "eslint-plugin-react-hooks": "4.6.2",
+    "prisma": "5.16.1",
+    "tsx": "4.7.1",
+    "typescript": "5.4.5",
+    "vite": "^5.4.0",
+    "vite-tsconfig-paths": "^5.0.0"
+  }
+}

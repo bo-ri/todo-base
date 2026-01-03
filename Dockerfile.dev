@@ -1,0 +1,20 @@
+FROM node:24-slim
+
+WORKDIR /app
+
+ENV PNPM_HOME="/pnpm"
+ENV PATH="$PNPM_HOME:$PATH"
+
+RUN apt update && apt install -y openssl
+
+RUN corepack enable && corepack prepare pnpm@9.15.4 --activate
+
+COPY package.json pnpm-lock.yaml* ./
+RUN pnpm install --frozen-lockfile=false
+
+COPY . .
+
+EXPOSE 3000
+
+# Dev-only: wait for DB, apply schema, seed, then run dev server
+CMD ["sh", "-lc", "pnpm prisma:generate && pnpm db:wait && pnpm db:migrate && pnpm seed || true && pnpm dev --host 0.0.0.0 --port 3000"]

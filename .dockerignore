@@ -1,0 +1,11 @@
+node_modules
+build
+.react-router
+.git
+.env
+prisma/.env
+dist
+npm-debug.log*
+pnpm-debug.log*
+Dockerfile.dev
+.DS_Store
